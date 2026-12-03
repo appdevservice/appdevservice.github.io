@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AppDev Service is a software publisher based in Ahmedabad, India. Explore its app portfolio and find release details.">
-  <meta name="theme-color" content="#101c27">
+  <meta name="theme-color" content="#181436">
   <title>AppDev Service — App Portfolio</title>
   <style>
     :root {
       color-scheme: light;
-      --navy: #101c27;
-      --navy-deep: #0e1821;
-      --navy-light: #182a38;
-      --mint: #c5f477;
-      --paper: #f6f7f1;
-      --ink: #142330;
-      --muted: #4b5b64;
-      --line: #d7ded6;
+      --indigo: #181436;
+      --indigo-deep: #110e29;
+      --indigo-light: #231d49;
+      --accent: #bec0ff;
+      --paper: #f7f6fd;
+      --ink: #201b3c;
+      --muted: #595474;
+      --line: #ddd9ef;
       --width: 73rem;
       font-family: "Avenir Next", Avenir, system-ui, sans-serif;
       font-synthesis: none;
@@ -27,7 +27,7 @@
     body { margin: 0; background: var(--paper); color: var(--ink); }
     h1, h2, p { margin: 0; }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid #4f8b24; outline-offset: 5px; }
+    a:focus-visible { outline: 3px solid #5543c8; outline-offset: 5px; }
     section { scroll-margin-top: 1.5rem; }
     .wrap { width: min(var(--width), calc(100% - 5rem)); margin-inline: auto; }
 
@@ -38,13 +38,13 @@
       z-index: 2;
       padding: .65rem 1rem;
       transform: translateY(-180%);
-      background: var(--mint);
-      color: var(--navy);
+      background: var(--accent);
+      color: var(--indigo);
     }
 
     .skip:focus { transform: none; }
-    .masthead { background: var(--navy); color: #f5f8f3; }
-    .masthead a:focus-visible { outline-color: var(--mint); }
+    .masthead { background: var(--indigo); color: #f8f7ff; }
+    .masthead a:focus-visible { outline-color: var(--accent); }
 
     .topbar {
       display: flex;
@@ -54,7 +54,7 @@
       gap: .8rem 1.5rem;
       min-height: 5.25rem;
       padding-block: 1rem;
-      border-bottom: 1px solid #344550;
+      border-bottom: 1px solid #423963;
     }
 
     .wordmark {
@@ -72,15 +72,15 @@
       place-items: center;
       width: 2.2rem;
       aspect-ratio: 1;
-      background: var(--mint);
+      background: var(--accent);
       border-radius: .55rem;
-      color: var(--navy);
+      color: var(--indigo);
       font-size: 1.55rem;
       line-height: 1;
     }
 
     nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-    nav a { color: #e0e8eb; font-size: .95rem; text-decoration: none; }
+    nav a { color: #e9e6ff; font-size: .95rem; text-decoration: none; }
     nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
 
     .hero {
@@ -100,21 +100,21 @@
       text-wrap: balance;
     }
 
-    .hero h1 span { color: var(--mint); }
-    .hero p { max-width: 33ch; margin-top: 1.5rem; color: #c0cdd3; font-size: 1.125rem; line-height: 1.6; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { max-width: 33ch; margin-top: 1.5rem; color: #d1ccf1; font-size: 1.125rem; line-height: 1.6; }
 
     .button {
       display: inline-block;
       margin-top: 1.85rem;
       border-radius: .45rem;
-      background: var(--mint);
+      background: var(--accent);
       padding: .75rem 1.2rem;
-      color: var(--navy);
+      color: var(--indigo);
       text-decoration: none;
       font-weight: 750;
     }
 
-    .button:hover { background: #daf9a9; }
+    .button:hover { background: #ddd8ff; }
 
     .art {
       display: grid;
@@ -122,12 +122,12 @@
       min-height: 19rem;
       aspect-ratio: 1.12;
       overflow: hidden;
-      border: 1px solid #3e515b;
+      border: 1px solid #55497c;
       border-radius: 1rem;
-      background-color: var(--navy-light);
-      background-image: linear-gradient(#52677037 1px, transparent 1px),
-        linear-gradient(90deg, #52677037 1px, transparent 1px),
-        radial-gradient(ellipse at center, #345147, transparent 72%);
+      background-color: var(--indigo-light);
+      background-image: linear-gradient(#8674ce30 1px, transparent 1px),
+        linear-gradient(90deg, #8674ce30 1px, transparent 1px),
+        radial-gradient(ellipse at center, #4c3b88, transparent 72%);
       background-size: 1.75rem 1.75rem, 1.75rem 1.75rem, 100% 100%;
       background-position: center;
     }
@@ -144,18 +144,18 @@
       display: grid;
       place-items: center;
       aspect-ratio: 1;
-      border: 1px solid #526874;
+      border: 1px solid #7167a1;
       border-radius: 18%;
-      box-shadow: 0 .8rem 1.5rem #07141a6b;
-      background: #223543;
-      color: #a8c4cf;
+      box-shadow: 0 .8rem 1.5rem #0f0b2c80;
+      background: #352d64;
+      color: #c7c3ee;
       font-size: clamp(1.6rem, 4vw, 3.75rem);
       line-height: 1;
     }
 
-    .tile:nth-child(2) { background: #263f48; }
-    .tile:nth-child(3) { background: var(--mint); border-color: var(--mint); color: var(--navy); }
-    .tile:nth-child(4) { background: #16232f; }
+    .tile:nth-child(2) { background: #42366e; }
+    .tile:nth-child(3) { background: var(--accent); border-color: var(--accent); color: var(--indigo); }
+    .tile:nth-child(4) { background: #201b43; }
 
     .apps { padding-block: clamp(3rem, 6vw, 5rem); }
     .section-title { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.06em; }
@@ -171,7 +171,7 @@
       border: 1px solid var(--line);
       border-radius: .85rem;
       padding: clamp(1.25rem, 3vw, 2rem);
-      background: #fefffa;
+      background: #fefeff;
     }
 
     .empty { display: flex; align-items: center; gap: 1.15rem; }
@@ -182,8 +182,8 @@
       width: 3.4rem;
       aspect-ratio: 1;
       border-radius: .7rem;
-      background: #e7efdc;
-      color: #38532e;
+      background: #e9e5fb;
+      color: #514391;
       font-size: 1.65rem;
     }
 
@@ -195,7 +195,7 @@
     .about-inner { display: grid; grid-template-columns: 1fr 1.15fr; align-items: baseline; gap: 1rem 2rem; }
     .about p { max-width: 43ch; font-size: 1.125rem; }
 
-    .footer { background: var(--navy-deep); color: #dce7e9; }
+    .footer { background: var(--indigo-deep); color: #e5e1fa; }
     .footer .wrap {
       display: flex;
       justify-content: space-between;
@@ -206,7 +206,7 @@
       padding-block: .85rem;
     }
     .footer a { font-size: .95rem; text-decoration: none; }
-    .footer a:focus-visible { outline-color: var(--mint); }
+    .footer a:focus-visible { outline-color: var(--accent); }
 
     @media (max-width: 48rem) {
       .wrap { width: calc(100% - 2.5rem); }
