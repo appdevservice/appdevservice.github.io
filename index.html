@@ -3,286 +3,172 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AppDev Service is a software publisher based in Ahmedabad, India. Explore its app portfolio and find release details.">
-  <meta name="theme-color" content="#181436">
-  <title>AppDev Service — App Portfolio</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --indigo: #181436;
-      --indigo-deep: #110e29;
-      --indigo-light: #231d49;
-      --accent: #bec0ff;
-      --paper: #f7f6fd;
-      --ink: #201b3c;
-      --muted: #595474;
-      --line: #ddd9ef;
-      --width: 73rem;
-      font-family: "Avenir Next", Avenir, system-ui, sans-serif;
-      font-synthesis: none;
-      scroll-behavior: smooth;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
-    h1, h2, p { margin: 0; }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid #5543c8; outline-offset: 5px; }
-    section { scroll-margin-top: 1.5rem; }
-    .wrap { width: min(var(--width), calc(100% - 5rem)); margin-inline: auto; }
-
-    .skip {
-      position: absolute;
-      top: .5rem;
-      left: .5rem;
-      z-index: 2;
-      padding: .65rem 1rem;
-      transform: translateY(-180%);
-      background: var(--accent);
-      color: var(--indigo);
-    }
-
-    .skip:focus { transform: none; }
-    .masthead { background: var(--indigo); color: #f8f7ff; }
-    .masthead a:focus-visible { outline-color: var(--accent); }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .8rem 1.5rem;
-      min-height: 5.25rem;
-      padding-block: 1rem;
-      border-bottom: 1px solid #423963;
-    }
-
-    .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      width: fit-content;
-      font-size: 1rem;
-      font-weight: 750;
-      text-decoration: none;
-    }
-
-    .mark {
-      display: grid;
-      place-items: center;
-      width: 2.2rem;
-      aspect-ratio: 1;
-      background: var(--accent);
-      border-radius: .55rem;
-      color: var(--indigo);
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-    nav a { color: #e9e6ff; font-size: .95rem; text-decoration: none; }
-    nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
-      align-items: center;
-      gap: clamp(2rem, 6vw, 6rem);
-      padding-block: clamp(3.5rem, 7.5vw, 7.25rem);
-    }
-
-    .hero h1 {
-      max-width: 13ch;
-      font-size: clamp(3.15rem, 7.1vw, 6.6rem);
-      font-weight: 720;
-      letter-spacing: -.075em;
-      line-height: .98;
-      text-wrap: balance;
-    }
-
-    .hero h1 span { color: var(--accent); }
-    .hero p { max-width: 33ch; margin-top: 1.5rem; color: #d1ccf1; font-size: 1.125rem; line-height: 1.6; }
-
-    .button {
-      display: inline-block;
-      margin-top: 1.85rem;
-      border-radius: .45rem;
-      background: var(--accent);
-      padding: .75rem 1.2rem;
-      color: var(--indigo);
-      text-decoration: none;
-      font-weight: 750;
-    }
-
-    .button:hover { background: #ddd8ff; }
-
-    .art {
-      display: grid;
-      place-items: center;
-      min-height: 19rem;
-      aspect-ratio: 1.12;
-      overflow: hidden;
-      border: 1px solid #55497c;
-      border-radius: 1rem;
-      background-color: var(--indigo-light);
-      background-image: linear-gradient(#8674ce30 1px, transparent 1px),
-        linear-gradient(90deg, #8674ce30 1px, transparent 1px),
-        radial-gradient(ellipse at center, #4c3b88, transparent 72%);
-      background-size: 1.75rem 1.75rem, 1.75rem 1.75rem, 100% 100%;
-      background-position: center;
-    }
-
-    .tiles {
-      width: min(61%, 16rem);
-      display: grid;
-      gap: .6rem;
-      grid-template-columns: repeat(2, 1fr);
-      transform: rotate(-12deg);
-    }
-
-    .tile {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 1;
-      border: 1px solid #7167a1;
-      border-radius: 18%;
-      box-shadow: 0 .8rem 1.5rem #0f0b2c80;
-      background: #352d64;
-      color: #c7c3ee;
-      font-size: clamp(1.6rem, 4vw, 3.75rem);
-      line-height: 1;
-    }
-
-    .tile:nth-child(2) { background: #42366e; }
-    .tile:nth-child(3) { background: var(--accent); border-color: var(--accent); color: var(--indigo); }
-    .tile:nth-child(4) { background: #201b43; }
-
-    .apps { padding-block: clamp(3rem, 6vw, 5rem); }
-    .section-title { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.06em; }
-
-    .app-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-      gap: 1rem;
-      margin-top: 1.6rem;
-    }
-
-    .empty, .app-card {
-      border: 1px solid var(--line);
-      border-radius: .85rem;
-      padding: clamp(1.25rem, 3vw, 2rem);
-      background: #fefeff;
-    }
-
-    .empty { display: flex; align-items: center; gap: 1.15rem; }
-    .empty-icon {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 3.4rem;
-      aspect-ratio: 1;
-      border-radius: .7rem;
-      background: #e9e5fb;
-      color: #514391;
-      font-size: 1.65rem;
-    }
-
-    .empty h3, .app-card h3 { margin: 0 0 .3rem; font-size: 1.17rem; line-height: 1.3; }
-    .empty p, .app-card p, .about p { color: var(--muted); font-size: 1rem; line-height: 1.65; }
-    .app-card a { display: inline-block; margin-top: .75rem; font-weight: 700; text-underline-offset: .2em; }
-
-    .about { border-top: 1px solid var(--line); padding-block: clamp(2.75rem, 6vw, 4.5rem); }
-    .about-inner { display: grid; grid-template-columns: 1fr 1.15fr; align-items: baseline; gap: 1rem 2rem; }
-    .about p { max-width: 43ch; font-size: 1.125rem; }
-
-    .footer { background: var(--indigo-deep); color: #e5e1fa; }
-    .footer .wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .7rem 1.5rem;
-      min-height: 4.25rem;
-      padding-block: .85rem;
-    }
-    .footer a { font-size: .95rem; text-decoration: none; }
-    .footer a:focus-visible { outline-color: var(--accent); }
-
-    @media (max-width: 48rem) {
-      .wrap { width: calc(100% - 2.5rem); }
-      .hero { grid-template-columns: 1fr; }
-      .art { justify-self: start; width: min(100%, 30rem); aspect-ratio: 1.5; min-height: 0; }
-      .tiles { width: min(45%, 12rem); }
-      .tile { font-size: clamp(1.65rem, 7vw, 3rem); }
-      .about-inner { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      :root { scroll-behavior: auto; }
-    }
-  </style>
+  <meta name="theme-color" content="#201944">
+  <meta name="description" content="Explore the AppDev Service concept collection and meet the software publishing studio based in Ahmedabad, India.">
+  <title>AppDev Service — Studio &amp; App Collection</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./studio.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
-    <div class="masthead">
-      <header class="topbar wrap">
-        <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">✦</span>AppDev Service</a>
-        <nav aria-label="Primary">
-          <a href="#apps">Apps</a>
-          <a href="#about">About</a>
-        </nav>
-      </header>
-
-      <section class="hero wrap" aria-labelledby="headline">
-        <div>
-          <h1 id="headline">Apps by <span>AppDev Service.</span></h1>
-          <p>Explore our app portfolio and find details about each release.</p>
-          <a class="button" href="#apps">Browse apps</a>
-        </div>
-        <div class="art" aria-hidden="true">
-          <div class="tiles">
-            <span class="tile">⌘</span>
-            <span class="tile">◉</span>
-            <span class="tile">✦</span>
-            <span class="tile">▦</span>
-          </div>
-        </div>
-      </section>
+  <a class="skip" href="#apps">Skip to app collection</a>
+  <header>
+    <div class="nav wrap">
+      <a class="wordmark" href="#top"><span class="brand" aria-hidden="true">✳</span>AppDev Service</a>
+      <nav aria-label="Main navigation"><a href="#apps">Collection</a><a href="#about">Studio</a></nav>
+      <button class="theme" id="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false"><span aria-hidden="true">◐</span></button>
     </div>
-
-    <section id="apps" class="apps wrap" aria-labelledby="apps-title">
-      <h2 id="apps-title" class="section-title">Apps</h2>
-      <div class="app-list">
-        <!-- Replace the empty state with one article per app when ready. For example:
-        <article class="app-card">
-          <h3>App name</h3>
-          <p>Describe what the app does and list the supported platforms.</p>
-          <a href="https://example.com/app">View app details</a>
-        </article>
-        -->
-        <div class="empty">
-          <span class="empty-icon" aria-hidden="true">▦</span>
-          <div>
-            <h3>No apps listed yet</h3>
-            <p>App descriptions and release links will appear here.</p>
-          </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <p class="micro hero-label">Software publishing studio</p>
+          <h1 id="headline">AppDev<br><em>Service<span>.</span></em></h1>
+          <p class="intro">A studio in Ahmedabad, India, exploring small tools for work, creativity and everyday life.</p>
+          <div class="hero-links"><a class="primary" href="#apps">Explore the apps</a><a class="secondary" href="#about">About the studio</a></div>
+        </div>
+        <div class="sculpture" aria-hidden="true">
+          <div class="orbit"></div>
+          <img src="./studio-loop.webp" width="900" height="770" alt="" fetchpriority="high">
         </div>
       </div>
     </section>
-
+    <section id="apps" class="catalog wrap" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h2 id="catalog-title">The app <em>collection.</em></h2>
+        <p>Ten sample app concepts. Open a card to explore the idea behind it.</p>
+      </div>
+      <div class="filters" aria-label="Filter apps by category" role="group" hidden>
+        <button type="button" aria-pressed="true" data-filter="All">All apps</button>
+        <button type="button" aria-pressed="false" data-filter="Focus">Focus</button>
+        <button type="button" aria-pressed="false" data-filter="Creative">Creative</button>
+        <button type="button" aria-pressed="false" data-filter="Everyday">Everyday</button>
+        <span id="result-count" role="status" aria-live="polite">10 concepts</span>
+      </div>
+      <div class="grid">
+        <article class="card" data-category="Focus">
+          <img class="cover" src="./concept-1.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Focus</p>
+            <h3>Minute Loom</h3>
+            <p>A visual timer for alternating between focused work and short breaks.</p>
+            <details><summary>Concept details<span class="sr"> for Minute Loom</span></summary>
+              <p>Choose a session length and watch the dial unwind. A second ring marks the break, so both parts of a work cycle are easy to see at a glance.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Creative">
+          <img class="cover" src="./concept-2.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Creative</p>
+            <h3>Tide Tape</h3>
+            <p>Sketch a soundscape by layering loops on a single timeline.</p>
+            <details><summary>Concept details<span class="sr"> for Tide Tape</span></summary>
+              <p>Place short sounds on a strip, slide them into rhythm and adjust the level of each layer. The concept explores how little interface a loop maker needs.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Everyday">
+          <img class="cover" src="./concept-3.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Everyday</p>
+            <h3>Contour Pocket</h3>
+            <p>Keep places and walking notes together in a pocket field guide.</p>
+            <details><summary>Concept details<span class="sr"> for Contour Pocket</span></summary>
+              <p>Pin a lookout, attach a short route description and group nearby places into a walk. The guide pairs each place with the note that made it worth saving.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Focus">
+          <img class="cover" src="./concept-4.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Focus</p>
+            <h3>Foldnote</h3>
+            <p>Sort quick notes into a small stack of topic cards.</p>
+            <details><summary>Concept details<span class="sr"> for Foldnote</span></summary>
+              <p>Capture a thought on one card, tuck it into a topic and fan out the stack to find it again. The card layout gives each idea a little breathing room.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Focus">
+          <img class="cover" src="./concept-5.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Focus</p>
+            <h3>Pace Ledger</h3>
+            <p>Track small routines in a compact weekly chart.</p>
+            <details><summary>Concept details<span class="sr"> for Pace Ledger</span></summary>
+              <p>Mark an activity as you go and compare the shape of each week. A simple row of bars makes a missed day as easy to spot as a streak.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Everyday">
+          <img class="cover" src="./concept-6.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Everyday</p>
+            <h3>Petal Log</h3>
+            <p>A watering journal for the plants on your windowsill.</p>
+            <details><summary>Concept details<span class="sr"> for Petal Log</span></summary>
+              <p>Give each plant a page, note the last watering and keep a short growth diary. A petal diagram brings recent entries together in one view.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Creative">
+          <img class="cover" src="./concept-7.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Creative</p>
+            <h3>Frame Drawer</h3>
+            <p>Gather visual references into small, themed collections.</p>
+            <details><summary>Concept details<span class="sr"> for Frame Drawer</span></summary>
+              <p>Pair an image with a caption and file it by project. Overlapping frames make it easy to browse a collection and revisit the detail you saved it for.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Focus">
+          <img class="cover" src="./concept-8.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Focus</p>
+            <h3>Orbit Desk</h3>
+            <p>Arrange related tasks around a single project goal.</p>
+            <details><summary>Concept details<span class="sr"> for Orbit Desk</span></summary>
+              <p>Place the goal at the centre, gather tasks around it and move an item closer when it becomes a priority. It is a spatial take on a daily task list.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Everyday">
+          <img class="cover" src="./concept-9.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Everyday</p>
+            <h3>Margin Mark</h3>
+            <p>Save a reading passage alongside your own notes.</p>
+            <details><summary>Concept details<span class="sr"> for Margin Mark</span></summary>
+              <p>Keep the book title, page and a thought in one entry. Browse by book to pick up an idea without searching through a whole notebook.</p>
+            </details>
+          </div>
+        </article>
+        <article class="card" data-category="Creative">
+          <img class="cover" src="./concept-10.webp" width="672" height="380" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="category">Creative</p>
+            <h3>Signal Spool</h3>
+            <p>Mark moments in a recording and find them again.</p>
+            <details><summary>Concept details<span class="sr"> for Signal Spool</span></summary>
+              <p>Drop a marker on a waveform, name the moment and jump back to it later. The concept is designed around reviewing interviews and voice memos.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
     <section id="about" class="about" aria-labelledby="about-title">
-      <div class="wrap about-inner">
-        <h2 id="about-title" class="section-title">About</h2>
-        <p>AppDev Service is a software publisher based in Ahmedabad, India.</p>
+      <div class="about-inner wrap">
+        <div><p class="micro">Studio profile</p><h2 id="about-title">Based in<br><em>Ahmedabad.</em></h2></div>
+        <div class="profile">
+          <p>AppDev Service is a software publisher in Gujarat, India. This portfolio brings the studio’s app concepts and their design notes together in one place.</p>
+          <dl><div><dt>Business</dt><dd>AppDev Service</dd></div><div><dt>Focus</dt><dd>Software publishing</dd></div><div><dt>Location</dt><dd>Ahmedabad, Gujarat, India</dd></div></dl>
+          <a href="https://github.com/appdevservice">Find the studio on GitHub</a>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="footer">
-    <div class="wrap">
-      <span>AppDev Service</span>
-      <a href="#top">Back to top</a>
-    </div>
-  </footer>
+  <footer class="wrap"><a class="wordmark" href="#top"><span class="brand" aria-hidden="true">✳</span>AppDev Service</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
