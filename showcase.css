@@ -1,3 +1,4 @@
+
 @font-face{font-family:Jakarta;src:url(jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--paper:#faf8f5;--card:#fff;--soft:#f1eeea;--ink:#141416;--muted:#5c5c66;--line:#e3dfdb;--accent:#4048d1;--on-accent:#fff;--accent-text:#353da9;--wash:#dce2ff;--shine:#616bdf;--nav:rgba(255,255,255,.88)}
@@ -71,3 +72,81 @@ footer{margin-top:clamp(5rem,9vw,8rem);background:var(--card);border-top:1px sol
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.motion{display:none!important}}
 
 @media(min-width:851px){.scroll-layout:not(:has(.stage.enhanced)){display:block}.scroll-layout:not(:has(.stage.enhanced)) .stage{display:none}.scroll-layout:not(:has(.stage.enhanced)) .mobile-art{display:block;width:48%;order:2}.scroll-layout:not(:has(.stage.enhanced)) .story{justify-content:space-between;gap:2rem}}
+
+/* Keep the layout fluid between common phone, tablet and desktop widths. */
+html{scroll-padding-top:clamp(4.5rem,10vw,6.5rem);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+.wrap{width:min(80rem,calc(100% - clamp(2rem,8vw,4rem)))}
+header{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+.nav-shell,.scroll-layout>* , .catalog>* , .twin>*{min-width:0}
+.brand{flex-shrink:0}
+img,svg,video{max-width:100%}
+.hero{min-height:100vh;min-height:100svh;min-height:100dvh}
+.hero-copy{width:min(calc(100% - clamp(2rem,8vw,4rem)),66rem)}
+.runway{height:clamp(18rem,56svh,46rem);min-height:0}
+.numbers dl{flex-wrap:wrap;row-gap:1.25rem}
+.story,.stage{min-width:0}
+.stage{height:100vh;height:100svh;height:100dvh}
+.catalog{grid-template-columns:minmax(0, min(34vw,26.25rem)) minmax(0,1fr)}
+.device-wrap{width:min(100%,26.25rem)}
+.detail,.story-copy,.contact,.footer-grid>div{min-width:0}
+.footnote{flex-wrap:wrap;gap:.5rem 1.5rem}
+
+@media(max-width:760px){
+  .desktop-nav{display:none}
+  .mobile-nav{position:relative;display:block}
+  .mobile-nav summary{list-style:none;display:grid;align-content:center;gap:4px;width:44px;height:44px}
+  .mobile-nav summary::-webkit-details-marker{display:none}
+  .mobile-nav summary span{display:block;width:17px;height:2px;border-radius:1px;background:var(--ink)}
+  .mobile-nav nav{position:absolute;right:0;top:calc(100% + .5rem);display:grid;gap:0;min-width:12rem;padding:.5rem;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;box-shadow:0 9px 25px #0002}
+  .mobile-nav nav a{display:block;padding:.7rem .8rem;font-size:.95rem}
+  .nav-shell{gap:.6rem;padding-inline:.8rem}
+  .nav-actions{gap:.35rem}
+  .scroll-layout{grid-template-columns:minmax(0,1fr)}
+  .stage{display:none}
+  .mobile-art{display:block;width:min(100%,30rem);margin:0 auto 1.5rem}
+  .story{min-height:0;display:block;padding:clamp(1.5rem,6vw,3rem) 0}
+  .story-copy{max-width:38rem;margin-inline:auto}
+  .show:before{display:none}
+  .catalog{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .device-wrap{max-width:min(100%,21rem)}
+  .twin{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:650px){
+  .wrap{width:calc(100% - 2rem)}
+  header{padding-top:max(9px,env(safe-area-inset-top));height:4.1rem}
+  .nav-shell{min-height:3.3rem;padding:.25rem .4rem .25rem .7rem}
+  .round,.mobile-nav summary{width:40px;height:40px}
+  .nav-cta{min-height:40px;padding:.5rem .8rem;font-size:.8rem}
+  .hero{margin-top:-4.1rem;padding-top:4.1rem}
+  .hero-copy{width:calc(100% - 2rem);padding-top:clamp(2.5rem,9svh,5rem)}
+  .hero h1{font-size:clamp(2.5rem,10vw,4.8rem)}
+  .lead{margin-top:1.1rem}
+  .buttons{gap:.5rem;margin-top:1.4rem}
+  .buttons .pill{min-height:44px;padding:.7rem 1rem;font-size:.87rem}
+  .runway{height:clamp(15rem,43svh,23rem);flex-basis:auto}
+  .plane{--size:clamp(40px,10vw,58px)}
+  .numbers{padding:clamp(3.5rem,12vw,4.8rem) 1rem}
+  .odometer{font-size:clamp(5.5rem,22vw,7rem)}
+  .numbers dl{gap:1rem 1.5rem}
+  .filters button{min-height:42px;padding:.55rem .8rem}
+  .footer-grid{padding:2.25rem 0}
+}
+
+@media(max-width:380px){
+  .brand{font-size:.88rem;gap:.35rem}
+  .brand-mark{transform:scale(.82) skew(-7deg);margin-right:-4px}
+  .nav-cta{display:none}
+  .buttons .pill{padding-inline:.8rem}
+  .folio{gap:.45rem;font-size:.68rem}
+  .folio i{width:1.5rem}
+}
+
+@media(max-height:560px) and (orientation:landscape){
+  .hero{min-height:auto}
+  .hero-copy{padding-top:2rem}
+  .hero h1{font-size:clamp(2.5rem,7vw,4.8rem)}
+  .runway{height:42svh;min-height:12rem}
+}
